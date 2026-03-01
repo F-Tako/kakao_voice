@@ -1,0 +1,16 @@
+name: Build EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install SpeechRecognition pyperclip pyaudio pyinstaller
+      - run: pyinstaller --onefile --noconsole --name "VoiceKakao" voice_kakao.py
+      - uses: actions/upload-artifact@v3
+        with:
+          name: VoiceKakao-exe
+          path: dist/VoiceKakao.exe
